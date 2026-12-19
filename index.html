@@ -223,7 +223,7 @@
     <div class="grid">
       <div class="pane">
         <label id="inputLabel" for="inputArea">Hex-Eingabe</label>
-        <textarea id="inputArea" spellcheck="false">0x5363686e6567777573</textarea>
+        <textarea id="inputArea" spellcheck="false"></textarea>
       </div>
 
       <div class="swap-wrap">
@@ -289,6 +289,11 @@
 
     function convert() {
       const val = inputArea.value;
+      if (!val.trim()) {
+        outputArea.value = "";
+        setStatus("Bereit");
+        return;
+      }
       try {
         if (mode === "hex2text") {
           outputArea.value = hexToUtf8(val);
@@ -356,8 +361,6 @@
     });
 
     inputArea.addEventListener("input", convert);
-
-    convert();
   </script>
 </body>
 </html>
